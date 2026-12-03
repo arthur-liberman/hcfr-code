@@ -136,6 +136,8 @@ ServiceBinary  = %12%\libusb0.sys
 "Spyder4 (Argyll)"              = LIBUSB0_DEV, USB\VID_085C&PID_0400
 "Spyder5 (Argyll)"              = LIBUSB0_DEV, USB\VID_085C&PID_0500
 "SpyderX (Argyll)"              = LIBUSB0_DEV, USB\VID_085C&PID_0A00
+"SpyderX2 (Argyll)"             = LIBUSB0_DEV, USB\VID_085C&PID_0A0A
+"Spyder2024 (Argyll)"           = LIBUSB0_DEV, USB\VID_085C&PID_0A0B
 
 [GM_X_Rite_Devices]
 "Eye-One Pro (Argyll)"          = LIBUSB0_DEV, USB\VID_0971&PID_2000
@@ -178,6 +180,8 @@ ServiceBinary  = %12%\libusb0.sys
 "Spyder4 (Argyll)"              = LIBUSB0_DEV, USB\VID_085C&PID_0400
 "Spyder5 (Argyll)"              = LIBUSB0_DEV, USB\VID_085C&PID_0500
 "SpyderX (Argyll)"              = LIBUSB0_DEV, USB\VID_085C&PID_0A00
+"SpyderX2 (Argyll)"             = LIBUSB0_DEV, USB\VID_085C&PID_0A0A
+"Spyder2024 (Argyll)"           = LIBUSB0_DEV, USB\VID_085C&PID_0A0B
 
 [GM_X_Rite_Devices.NTx86]
 "Eye-One Pro (Argyll)"          = LIBUSB0_DEV, USB\VID_0971&PID_2000
@@ -220,6 +224,8 @@ ServiceBinary  = %12%\libusb0.sys
 "Spyder4 (Argyll)"              = LIBUSB0_DEV, USB\VID_085C&PID_0400
 "Spyder5 (Argyll)"              = LIBUSB0_DEV, USB\VID_085C&PID_0500
 "SpyderX (Argyll)"              = LIBUSB0_DEV, USB\VID_085C&PID_0A00
+"SpyderX2 (Argyll)"             = LIBUSB0_DEV, USB\VID_085C&PID_0A0A
+"Spyder2024 (Argyll)"           = LIBUSB0_DEV, USB\VID_085C&PID_0A0B
 
 [GM_X_Rite_Devices.NTamd64]
 "Eye-One Pro (Argyll)"          = LIBUSB0_DEV, USB\VID_0971&PID_2000

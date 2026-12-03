@@ -714,7 +714,8 @@ void *cntx			/* Context for callback */
 		p = (inst *)new_spyd2(icom, itype);
 	else if (itype == instSpyderX)
 		p = (inst *)new_spydX(icom, itype);
-	else if (itype == instSpyderX2)
+	else if (itype == instSpyderX2 ||
+	         itype == instSpyder2024)
 		p = (inst *)new_spydX2(icom, itype);
 	else if (itype == instEX1)
 		p = (inst *)new_ex1(icom, itype);
@@ -1898,7 +1899,7 @@ static instType ser_inst_type(
 	int so = 0;
 	
 #ifdef ENABLE_USB
-	if (p->usbd != NULL || p->hidd != NULL)
+	if ((p->usbd != NULL || p->hidd != NULL) && p->dtype != instUnknown)
 		return p->dtype;
 #endif /* ENABLE_USB */
 

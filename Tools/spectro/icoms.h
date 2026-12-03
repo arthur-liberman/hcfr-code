@@ -122,6 +122,11 @@ struct usb_idevice;		/* Forward declarations */
 struct hid_idevice;
 
 /* Information about each end point */
+#if defined(_MSC_VER) && defined(interface)
+#pragma push_macro("interface")
+#undef interface
+#define ARGYLL_POP_INTERFACE_MACRO 1
+#endif
 typedef struct {
 	int valid;			/* Flag, nz if this endpoint is valid */
 	int addr;			/* Address of end point */
@@ -135,6 +140,10 @@ typedef struct {
 	int fd;				/* ep file descriptor */
 #endif
 } usb_ep;
+#ifdef ARGYLL_POP_INTERFACE_MACRO
+#pragma pop_macro("interface")
+#undef ARGYLL_POP_INTERFACE_MACRO
+#endif
 
 #define ICOM_EP_TYPE_BULK 2
 #define ICOM_EP_TYPE_INTERRUPT 3

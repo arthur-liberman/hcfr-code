@@ -454,14 +454,16 @@ void CArgyllSensor::FillSpectralTypeCombo(CComboBox& comboToFill)
 // should use whatever log library we end up with
 void ArgyllLogMessage(const char* messageType, char *fmt, va_list& args)
 {
-    if(CArgyllSensor::isInDebugMode())
+    if(CArgyllSensor::isInDebugMode() && m_logFile != NULL && m_logFile[0] != '\0')
     {
         FILE *logFile = fopen( m_logFile, "a" );
-        fprintf(logFile,"Argyll %s - ", messageType);
-        vfprintf(logFile, fmt, args);
-        va_end(args);
-        fprintf(logFile,"\n");
-        fclose(logFile);
+        if (logFile != NULL)
+        {
+            fprintf(logFile,"Argyll %s - ", messageType);
+            vfprintf(logFile, fmt, args);
+            fprintf(logFile,"\n");
+            fclose(logFile);
+        }
     }
 }
 

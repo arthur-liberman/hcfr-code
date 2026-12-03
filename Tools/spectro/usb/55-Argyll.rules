@@ -1,4 +1,4 @@
-# Version=2.1.3
+# Version=3.1.0
 # udev rule to recognize instruments and make them accessible to user applications.
 # Copy this to /etc/udev/rules.d/55-Argyll.rules
 # or           /usr/lib/udev/rules.d/55-Argyll.rules
@@ -7,7 +7,7 @@
 # NOTE that hex values must be lower case!
 
 #--------------------------------------------------------------------------
-# Copyright 2021 Graeme W. Gill.
+# Copyright 2000 - 2023 Graeme W. Gill.
 # 
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this file, to deal in this file without restriction, including without
@@ -59,7 +59,10 @@ ATTRS{idVendor}=="0765", ATTRS{idProduct}=="6003", ENV{COLORD_SENSOR_KIND}="colo
 ATTRS{idVendor}=="0765", ATTRS{idProduct}=="6008", ENV{COLORD_SENSOR_KIND}="color-munki-photo" ENV{COLORD_SENSOR_CAPS}="lcd crt projector printer spot ambient"
 
 # i1Pro3
-ATTRS{idVendor}=="0765", ATTRS{idProduct}=="6009", ENV{COLORD_SENSOR_KIND}="i1-pro" ENV{COLORD_SENSOR_CAPS}="lcd crt projector printer ambient"
+ATTRS{idVendor}=="0765", ATTRS{idProduct}=="6009", ENV{COLORD_SENSOR_KIND}="i1-pro" ENV{COLORD_SENSOR_CAPS}="lcd crt projector printer"
+
+# i1Display 3L
+ATTRS{idVendor}=="0765", ATTRS{idProduct}=="600a", ENV{COLORD_SENSOR_KIND}="d123", ENV{COLORD_SENSOR_CAPS}="lcd crt projector"
 
 # DTP20
 ATTRS{idVendor}=="0765", ATTRS{idProduct}=="d020", ENV{COLORD_SENSOR_KIND}="dtp20" ENV{COLORD_SENSOR_CAPS}="printer spot"
@@ -111,6 +114,12 @@ ATTRS{idVendor}=="085c", ATTRS{idProduct}=="0500", ENV{COLORD_SENSOR_KIND}="spyd
 # Spyder X
 ATTRS{idVendor}=="085c", ATTRS{idProduct}=="0a00", ENV{COLORD_SENSOR_KIND}="spyderX" ENV{COLORD_SENSOR_CAPS}="lcd crt ambient"
 
+# Spyder X2
+ATTRS{idVendor}=="085c", ATTRS{idProduct}=="0a0a", ENV{COLORD_SENSOR_KIND}="spyderX2" ENV{COLORD_SENSOR_CAPS}="lcd crt ambient"
+
+# Spyder 2024
+ATTRS{idVendor}=="085c", ATTRS{idProduct}=="0a0b", ENV{COLORD_SENSOR_KIND}="spyder2024" ENV{COLORD_SENSOR_CAPS}="lcd crt ambient"
+
 # JETI & KLEIN serial port (not used)
 #KERNEL=="ttyUSB[0-9]*", TAG+="udev-acl", TAG+="uaccess"
 
@@ -134,15 +143,17 @@ ATTRS{idVendor}=="2457", ATTRS{idProduct}=="4000", ENV{COLORD_SENSOR_KIND}="ex1"
 
 #########################################################
 
-# Set ID_VENDOR and ID_MODEL acording to VID and PID
-#TEST=="/lib/udev/usb-db", IMPORT{program}="usb-db %p"
-ENV{COLORD_SENSOR_KIND}=="*?", ENV{ID_MODEL}=="", IMPORT{program}="usb_id --export %p"
-ENV{COLORD_SENSOR_KIND}=="*?", ENV{ID_MODEL_FROM_DATABASE}=="", IMPORT{program}="usb-db %p"
-
 # Is a color calibration device. 70-uaccess.rules may use this to set TAG+="uaccess",
 # but there is no way to know if this is the case from here.
 # May also be used by other rules to avoid claiming this device.
 ENV{COLORD_SENSOR_KIND}=="*?", ENV{COLOR_MEASUREMENT_DEVICE}="1"
+
+# Set ID_VENDOR and ID_MODEL acording to VID and PID
+# usb_id and/or usb-db might be needed on older systems
+#ENV{COLORD_SENSOR_KIND}=="*?", ENV{ID_MODEL}=="", IMPORT{program}="usb_id --export %p"
+#ENV{COLORD_SENSOR_KIND}=="*?", TEST=="/lib/udev/usb-db", ENV{ID_MODEL_FROM_DATABASE}=="", IMPORT{program}="usb-db %p"
+ENV{COLORD_SENSOR_KIND}=="*?", ENV{ID_MODEL}=="", IMPORT{builtin}="usb_id"
+ENV{COLORD_SENSOR_KIND}=="*?", ENV{ID_MODEL_FROM_DATABASE}=="", IMPORT{builtin}="hwdb --subsystem=usb"
 
 # Let ConsoleKit udev-acl manage these devices, if it's available.
 # (Except that this stuffs up on Slackware 14.1 because

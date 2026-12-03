@@ -28,9 +28,15 @@
 #include "LockWhileInScope.h"
 #include <stdexcept>
 
-//#define SALONEINSTLIB
-//#define ENABLE_USB
+#ifndef SALONEINSTLIB
+#define SALONEINSTLIB
+#endif
+#ifndef ENABLE_USB
+#define ENABLE_USB
+#endif
+#ifndef ENABLE_FAST_SERIAL
 #define ENABLE_FAST_SERIAL
+#endif
 #if defined(_MSC_VER)
 #pragma warning(disable:4200)
 #include <winsock.h>
@@ -192,14 +198,27 @@ ArgyllMeterWrapper::~ArgyllMeterWrapper()
 bool ArgyllMeterWrapper::connectAndStartMeter(std::string& errorDescription, eReadingType readingType, CString SpectralType, bool debugmode, double int_time, bool refresh)
 {
    inst_code instCode;
+   if (!m_meter)
+   {
+       errorDescription = "Meter is not connected";
+       return false;
+   }
    if (debugmode)
     {
-        m_meter->icom->log->verb = 3;
-        m_meter->icom->log->debug = 6;
-		m_meter->log->verb=3;
-        m_meter->log->debug = 6;
-		m_meter->icom->log->logd = m_meter->icom->log->loge;
-		m_meter->icom->log->logv = m_meter->icom->log->loge;
+        if (m_meter->icom && m_meter->icom->log)
+        {
+            m_meter->icom->log->verb = 3;
+            m_meter->icom->log->debug = 6;
+            m_meter->icom->log->logd = m_meter->icom->log->loge;
+            m_meter->icom->log->logv = m_meter->icom->log->loge;
+        }
+        if (m_meter->log)
+        {
+            m_meter->log->verb = 3;
+            m_meter->log->debug = 6;
+            m_meter->log->logd = m_meter->log->loge;
+            m_meter->log->logv = m_meter->log->loge;
+        }
     }
 
     instCode = m_meter->get_set_opt(m_meter, inst_opt_set_filter, inst_opt_filter_none);

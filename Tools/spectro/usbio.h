@@ -30,16 +30,18 @@
 
 # ifdef NT
 
-/* MSWin native USB context */
+/* MSWin native USB context (supports both legacy libusb0.sys and native WinUSB) */
 struct usb_idevice {
 	/* icompath stuff: */
 	char *dpath;			/* Device path */
+	int is_winusb;			/* nz if device uses native Windows WinUSB (winusb.dll) */
 	int nconfig;			/* Number of configurations */
 	int config;				/* This config (always 1) */
 	int nifce;				/* Number of interfaces */
 	usb_ep ep[32];			/* Information about each end point for general usb i/o */
 	/* Stuff setup when device is open: */
 	HANDLE handle;
+	void *winusb_handle[32];/* WINUSB_INTERFACE_HANDLE per interface (0..nifce-1) */
 };
 
 # endif	/* NT */
